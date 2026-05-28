@@ -21,4 +21,12 @@ def api_random_character(request: Request):
 
 
 class CharacterListView(generics.ListCreateAPIView):
-    queryset = Character.objects.all()
+    serializer_class = CharacterSerializer
+
+    def get_queryset(self):
+        queryset = Character.objects.all()
+        name = self.request.query_params.get('name')
+        if name is not None:
+            queryset = queryset.filter(name__icontains=name)
+        return queryset
+
