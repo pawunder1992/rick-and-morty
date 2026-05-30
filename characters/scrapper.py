@@ -1,6 +1,7 @@
 import django
 import requests
 from django.conf import settings
+from django.db import IntegrityError
 
 from characters.models import Character
 
@@ -29,7 +30,10 @@ def scrapper_characters():
 
 def save_characters(characters):
     for character in characters:
-        character.save()
+        try:
+            character.save()
+        except IntegrityError:
+            print(f"Character {character.id} already exists")
 
 def sync_character_with_api():
     characters = scrapper_characters()
